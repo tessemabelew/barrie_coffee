@@ -1,8 +1,28 @@
+
 import psycopg2
 from config import DB_CONFIG
 
 
 def get_connection():
+
+    required_fields = [
+        "host",
+        "port",
+        "dbname",
+        "user",
+        "password"
+    ]
+
+    missing = [
+        field for field in required_fields
+        if not DB_CONFIG.get(field)
+    ]
+
+    if missing:
+        raise RuntimeError(
+            "Missing database configuration: "
+            + ", ".join(missing)
+        )
 
     return psycopg2.connect(
         host=DB_CONFIG["host"],
@@ -10,5 +30,6 @@ def get_connection():
         dbname=DB_CONFIG["dbname"],
         user=DB_CONFIG["user"],
         password=DB_CONFIG["password"],
-        sslmode=DB_CONFIG.get("sslmode", "prefer"),
+        sslmode=DB_CONFIG.get("sslmode", "require"),
+        connect_timeout=15
     )
