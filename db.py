@@ -23,7 +23,9 @@ def get_connection():
             "Missing database configuration: "
             + ", ".join(missing)
         )
-
+    print("DB HOST:", DB_CONFIG["host"])
+    print("DB NAME:", DB_CONFIG["dbname"])
+    print("DB USER:", DB_CONFIG["user"])
     return psycopg2.connect(
         host=DB_CONFIG["host"],
         port=DB_CONFIG["port"],
